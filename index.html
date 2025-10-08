@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulação de Phishing - Conscientização</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .alert-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .intro-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .intro-box h2 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .intro-box p {
+            color: #856404;
+            font-size: 1.05em;
+        }
+
+        .tips-section {
+            margin: 40px 0;
+        }
+
+        .tip-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .tip-card h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-icon {
+            font-size: 1.5em;
+        }
+
+        .tip-card p {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .example-box {
+            background: white;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .example-box.bad {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .example-box.good {
+            border-color: #28a745;
+            background: #f0fff4;
+        }
+
+        .example-label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .example-label.bad {
+            color: #dc3545;
+        }
+
+        .example-label.good {
+            color: #28a745;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .checklist {
+            background: #e8f5e9;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .checklist h3 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            font-size: 1.1em;
+            color: #1b5e20;
+        }
+
+        .checklist-item::before {
+            content: "✓";
+            background: #4caf50;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        .report-section {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .report-section h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+        }
+
+        .report-section p {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+
+        .report-button {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .report-button:hover {
+            background: #f57c00;
+        }
+
+        .completion-section {
+            text-align: center;
+            margin: 40px 0 20px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .complete-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 10px;
+        }
+
+        .complete-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .complete-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .alert-icon {
+                font-size: 60px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="alert-icon">⚠️</div>
+            <h1>Atenção! Esta foi uma Simulação de Phishing</h1>
+            <p>Campanha de Conscientização em Segurança da Informação</p>
+        </div>
+
+        <div class="content">
+            <div class="intro-box">
+                <h2>📧 O que aconteceu?</h2>
+                <p>Você acabou de clicar em um link que fazia parte de uma <strong>campanha interna de conscientização</strong> sobre segurança da informação.</p>
+                <p style="margin-top: 10px;">Nosso objetivo é reforçar a importância de estar sempre atento a e-mails suspeitos, links duvidosos e solicitações incomuns, mesmo que pareçam vir de fontes confiáveis.</p>
+            </div>
+
+            <div class="stats-section">
+                <h2>📊 Por que isso é importante?</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">90%</div>
+                        <div>dos ataques cibernéticos começam com phishing</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1 em 3</div>
+                        <div>colaboradores clicam em links suspeitos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">R$ 3,9Mi</div>
+                        <div>custo médio de uma violação de dados no Brasil</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips-section">
+                <h2 style="text-align: center; margin-bottom: 30px; color: #667eea; font-size: 2em;">🛡️ Como se proteger?</h2>
+
+                <div class="tip-card">
+                    <h3><span class="tip-icon">🔍</span> Desconfie de mensagens suspeitas</h3>
+                    <p>O nome e o endereço do remetente que aparecem na mensagem podem ser facilmente modificados para mostrar informações falsas. Empresas legítimas e bancos não enviam mensagens sem o devido cadastro e consentimento, sob hipótese alguma.</p>
+                    <p><strong>Na dúvida, pegue uma segunda opinião.</strong> Acesse diretamente o site ou os canais oficiais de contato da empresa.</p>
+                    
+                    <div class="example-box bad">
+                        <div class="example-label bad">❌ Exemplo Suspeito:</div>
+                        <p style="font-style: italic;">"Sua conta será bloqueada em 24h! Clique aqui urgentemente para regularizar."</p>
+                    </div>
+                    
+                    <div class="example-box good">
+                        <div class="example-label good">✅ Como Verificar:</div>
+                        <p>• Confira o endereço de e-mail completo do remetente<br>
+                        • Entre em contato pelo canal oficial da empresa<br>
+                        • Nunca clique em links de mensagens não solicitadas</p>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <h3><span class="tip-icon">⏰</span> Desconfie da urgência e prazos</h3>
+                    <p>Provocar uma sensação de urgência ou medo é uma tática comum. Fique atento a mensagens que apelem demasiadamente pela sua atenção e que, de alguma forma, o ameacem caso você não execute os procedimentos descritos.</p>
+                    <p><strong>Golpistas usam pressão psicológica para fazer você agir sem pensar.</strong></p>
+                    
+                    <div class="example-box bad">
+                        <div class="example-label bad">❌ Sinais de Alerta:</div>
+                        <p>• "Últimas horas para aproveitar!"<br>
+                        • "Sua conta será encerrada hoje!"<br>
+                        • "Ação imediata necessária!"<br>
+                        • "Você ganhou um prêmio, resgate agora!"</p>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <h3><span class="tip-icon">🔗</span> Cuidados com links e anexos</h3>
+                    <p>Ao receber uma mensagem duvidosa, <strong>não acesse links e nem execute os arquivos anexos</strong>. Verifique o link apresentado na mensagem. Golpistas costumam usar técnicas para ofuscar o link real para o Phishing.</p>
+                    <p><strong>Dica:</strong> Ao posicionar o mouse sobre o link, muitas vezes é possível ver o endereço real da página falsa. Se o endereço do link parecer estranho, não clique nele!</p>
+                    
+                    <div class="example-box good">
+                        <div class="example-label good">✅ Antes de clicar:</div>
+                        <p>• Passe o mouse sobre o link sem clicar<br>
+                        • Verifique se o domínio é legítimo<br>
+                        • Desconfie de encurtadores de URL (bit.ly, tinyurl, etc.)<br>
+                        • Em caso de dúvida, digite o endereço manualmente no navegador</p>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <h3><span class="tip-icon">📎</span> Não execute arquivos desnecessários</h3>
+                    <p>Se você receber uma caixa de chocolates pelo correio de uma pessoa desconhecida, você a abriria e comeria tudo sem hesitação? Provavelmente não. Da mesma forma, é importante ter cuidado quando uma pessoa desconhecida envia um e-mail suspeito contendo anexos e imagens.</p>
+                    <p>O malware pode se disfarçar como um filme, álbum, jogo ou programa popular.</p>
+                    
+                    <div class="example-box bad">
+                        <div class="example-label bad">❌ Arquivos Perigosos:</div>
+                        <p>• .exe, .bat, .cmd, .scr (executáveis)<br>
+                        • .zip ou .rar de origem desconhecida<br>
+                        • Documentos com macros (.docm, .xlsm)<br>
+                        • Arquivos com extensão dupla (documento.pdf.exe)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>✅ Comprometa-se a:</h3>
+                <div class="checklist-item">Sempre verificar o remetente antes de agir</div>
+                <div class="checklist-item">Desconfiar de mensagens com urgência exagerada</div>
+                <div class="checklist-item">Não clicar em links suspeitos ou inesperados</div>
+                <div class="checklist-item">Nunca fornecer senhas ou dados pessoais por e-mail</div>
+                <div class="checklist-item">Reportar e-mails duvidosos imediatamente</div>
+                <div class="checklist-item">Manter meus sistemas e antivírus atualizados</div>
+            </div>
+
+            <div class="report-section">
+                <h3>🚨 Viu algo suspeito de verdade?</h3>
+                <p><strong>Reporte imediatamente!</strong> Sua vigilância protege toda a empresa.</p>
+                <p>📧 E-mail: <strong>seguranca@em2it.com.br</strong></p>
+                <p>Ou use o botão "Reportar Phishing" disponível no seu cliente de e-mail.</p>
+            </div>
+
+            <div class="completion-section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">📚 Treinamento Concluído</h2>
+                <p style="font-size: 1.1em; color: #495057; margin-bottom: 20px;">
+                    Agora que você conhece as principais técnicas de phishing e como se proteger, marque a opção abaixo para confirmar a conclusão do treinamento.
+                </p>
+                
+                <form id="completion-form">
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="acknowledge" required>
+                        <label for="acknowledge">Li e compreendi todas as orientações de segurança</label>
+                    </div>
+                    <button type="submit" class="complete-button" id="complete-btn" disabled>
+                        Concluir Treinamento
+                    </button>
+                </form>
+            </div>
+
+            <div class="footer">
+                <p><strong>A EM2IT agradece sua participação!</strong></p>
+                <p>Juntos, construímos um ambiente digital mais seguro para todos.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById('acknowledge');
+        const completeBtn = document.getElementById('complete-btn');
+        const form = document.getElementById('completion-form');
+
+        checkbox.addEventListener('change', function() {
+            completeBtn.disabled = !this.checked;
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (checkbox.checked) {
+                // Integração com GoPhish (descomente e ajuste conforme necessário)
+                // fetch('/track?rid={{.RId}}&complete=true');
+                
+                alert('✅ Treinamento concluído com sucesso!\n\nObrigado por dedicar seu tempo para melhorar a segurança da nossa organização.');
+                
+                // Opcional: redirecionar após conclusão
+                // setTimeout(() => {
+                //     window.location.href = '/';
+                // }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
